@@ -1,14 +1,14 @@
 ---
 title: "Send via Claim"
-description: "Send USDC via a claimable link — no need to know the recipient's address."
+description: "Send USDC or SOL via a claimable link — no need to know the recipient's address."
 ---
 
-Send via Claim lets you send USDC by generating a link and a passphrase. Share the link with anyone — they claim the funds by entering the passphrase. No wallet address exchange needed.
+Send via Claim lets you send USDC or SOL by generating a link and a passphrase. Share the link with anyone — they claim the funds by entering the passphrase. No wallet address exchange needed.
 
 ## How it works
 
 1. Tap **Send** on the home screen
-2. Enter the amount, then tap **Continue**
+2. Enter the amount (tap the token badge to choose **USDC** or **SOL**), then tap **Continue**
 3. Instead of entering a recipient, tap **Generate a claim link**
 4. (Optional) Pick a privacy protocol — Send via Claim supports **Auto**, **MagicBlock**, or **Privacy Cash**
 5. Optionally add a message (up to 50 characters)
@@ -22,6 +22,10 @@ Send via Claim lets you send USDC by generating a link and a passphrase. Share t
 
 <Note>
   Send via Claim doesn't currently support Umbra — only MagicBlock and Privacy Cash. Umbra requires recipient registration, which doesn't fit the open-claim model.
+</Note>
+
+<Note>
+  A **SOL** claim link routes through **Privacy Cash** only — MagicBlock is USDC-only and Umbra is excluded from Send via Claim.
 </Note>
 
 ## Sharing the link

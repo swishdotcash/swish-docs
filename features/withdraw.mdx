@@ -1,18 +1,19 @@
 ---
 title: "Withdraw"
-description: "Transfer USDC out of your Swish wallet to any Solana address — gas fees sponsored."
+description: "Transfer USDC or SOL out of your Swish wallet to any Solana address — gas fees sponsored."
 ---
 
-Withdraw lets you move USDC from your Swish wallet to any Solana wallet address. Unlike Send, withdrawals are not routed through the privacy protocol — but the gas fee is sponsored by Swish, so it's completely free.
+Withdraw lets you move USDC or SOL from your Swish wallet to any Solana wallet address. Unlike Send, withdrawals are not routed through the privacy protocol — but the gas fee is sponsored by Swish, so it's completely free.
 
 ## How to withdraw
 
 1. Go to your **Profile** (tap your avatar on the home screen)
 2. Tap **Withdraw**
-3. Enter the **destination wallet address** (or scan a QR code)
-4. Enter the **amount** to withdraw (or tap **Max** to withdraw your full USDC balance)
-5. Tap **Withdraw**
-6. Approve the transaction in your wallet
+3. Pick the asset — **USDC** or **SOL** — from the picker
+4. Enter the **destination wallet address** (or scan a QR code)
+5. Enter the **amount** to withdraw (or tap **Max** to withdraw your full balance)
+6. Tap **Withdraw**
+7. Approve the transaction in your wallet
 
 ## Fee
 
@@ -22,11 +23,11 @@ Withdraw lets you move USDC from your Swish wallet to any Solana wallet address.
 
 ## Limits
 
-- **Minimum withdrawal:** $0.10
-- **Destination must already hold USDC** — the address needs an existing USDC token account. Withdrawing to a brand-new address that has never held USDC will fail. Send to a wallet that already holds USDC.
+- **Minimum withdrawal:** $0.10 (USDC) or 0.001 SOL
+- **USDC destination must already hold USDC** — a USDC withdrawal needs the destination to have an existing USDC token account. Withdrawing to a brand-new address that has never held USDC will fail; send to a wallet that already holds USDC. (This doesn't apply to **SOL** — any address can receive SOL.)
 
 <Note>
-  Withdrawals are **not private**. The transfer is a standard USDC transfer on Solana, so both your wallet address and the destination are visible on-chain. Use this for moving funds to your own wallets.
+  Withdrawals are **not private**. The transfer is a standard USDC or SOL transfer on Solana, so both your wallet address and the destination are visible on-chain. Use this for moving funds to your own wallets.
 </Note>
 
 ## After withdrawing
@@ -36,4 +37,4 @@ You'll see a confirmation with:
 - The amount withdrawn
 - Network fee: **Sponsored**
 
-The USDC will arrive in the destination wallet within seconds.
+The funds will arrive in the destination wallet within seconds.

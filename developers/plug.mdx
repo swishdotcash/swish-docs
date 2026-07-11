@@ -1,9 +1,9 @@
 ---
 title: "The Plug"
-description: "Drop a private USDC payment button into any app."
+description: "Drop a private payment button into any app."
 ---
 
-**The Plug** is a drop-in widget that lets your users pay you privately in USDC — without you building any wallet, routing, or privacy logic. Add a button, get paid privately.
+**The Plug** is a drop-in widget that lets your users pay you privately in USDC or SOL — without you building any wallet, routing, or privacy logic. Add a button, get paid privately.
 
 - **Non-custodial** — Swish never holds funds. The payer pays from their own wallet.
 - **No fees from Swish** — the payer covers only the underlying privacy-protocol fee (see [Fees](/fees)).
@@ -73,8 +73,8 @@ Every option is **optional** — open the Plug with none of them and the payer e
 | Option | Type | Required | Description |
 |--------|------|----------|-------------|
 | `recipient` | `string` | Optional | Destination Solana address. Omit to let the payer enter it. (v1 takes a raw address only.) |
-| `amount` | `number` | Optional | Amount in USDC. If set, the amount field is locked; omit to let the payer type it. |
-| `token` | `"USDC"` | Optional | Token to pay in. v1 supports USDC only. |
+| `amount` | `number` | Optional | Amount in `token` units. If set, the amount field is locked; omit to let the payer type it. |
+| `token` | `"USDC" \| "SOL"` | Optional | Token to pay in. Set `"USDC"` or `"SOL"` to lock the asset; omit to let the payer pick between them in the widget (defaults to USDC). |
 | `reference` | `string` | Optional | Your order/correlation id. Never read or stored — echoed back untouched in `onSuccess` so you can match the payment to your order. |
 | `label` | `string` | Optional | Override the button text. Defaults to "Deposit Privately". |
 | `compact` | `boolean` | Optional | Force the compact "Deposit" label. Auto-shrinks when the button is cramped. |
@@ -99,9 +99,13 @@ Pass `children` to use your own button instead of the default:
 The Plug routes each payment through the best available privacy protocol automatically (**Auto**), choosing between **MagicBlock** and **Privacy Cash**. The payer doesn't pick a protocol. See [Privacy Protocols](/privacy-protocols) for how each works.
 
 <Note>
-  v1 of the Plug is **Pay-only**, **USDC-only**, and routes across **MagicBlock and Privacy Cash**. Umbra is not included in v1.
+  The Plug is **Pay-only** and routes across **MagicBlock and Privacy Cash**. Umbra is not included. SOL payments route through Privacy Cash (MagicBlock is USDC-only), so a SOL payment is always a private Privacy Cash send.
 </Note>
 
 ## What the payer needs
 
-The payer brings their own funds — both **USDC** (the amount) and a small amount of **SOL** for gas. They connect a wallet inside the widget; nothing is required of them ahead of time.
+The payer brings their own funds — the amount in the chosen token (**USDC** or **SOL**) plus a small amount of **SOL** for gas. They connect a wallet inside the widget; nothing is required of them ahead of time.
+
+<Tip>
+  Privacy Cash charges a fixed base fee (~$0.71-equivalent) plus 0.35%. On small **SOL** payments that fixed base is a large share of the total, so SOL suits larger amounts better than sub-$5 tips.
+</Tip>
