@@ -9,17 +9,17 @@ Swish is built for private payments. Here's what that means and how it works.
 
 When you use Swish to **Send**, **Request**, or **Send via Claim**:
 
-- **Your wallet address** is never linked to the recipient's address on-chain
-- **The connection between sender and receiver** cannot be traced on the blockchain
-- **The amount** can also be hidden depending on the protocol used
+- **Your wallet address** isn't published alongside the recipient's on-chain
+- **The link between sender and receiver** isn't visible in the transaction itself
+- **The amount** can also be hidden, depending on the protocol used
 
-An outside observer looking at the blockchain cannot determine who sent money to whom through Swish.
+How much protection you get depends on which protocol routes the transaction. The three Swish uses make different trade-offs, and none of them offers an absolute guarantee — see [Privacy Protocols](/privacy-protocols) for what each one does.
 
 ## How it works
 
-Swish doesn't operate its own privacy protocol. It aggregates across three privacy primitives on Solana — **Privacy Cash**, **MagicBlock**, and **Umbra** — and picks the best route automatically. Each protocol uses a different mechanism to break the on-chain link:
+Swish doesn't operate its own privacy protocol. It aggregates across three privacy primitives on Solana — **Privacy Cash**, **MagicBlock**, and **Umbra** — and picks the best route automatically. Each protocol works differently:
 
-- **Privacy Cash** — ZK UTXO mixer (deposit + withdraw breaks the link)
+- **Privacy Cash** — ZK UTXO mixer
 - **MagicBlock** — confidential transactions inside an Intel TDX TEE
 - **Umbra** — ZK shielded pool secured by Arcium MPC
 

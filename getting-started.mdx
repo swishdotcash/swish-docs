@@ -1,6 +1,6 @@
 ---
 title: "Getting Started"
-description: "Set up your Swish account and start making private payments."
+description: "Connect your wallet and start making private payments."
 ---
 
 ## Sign in
@@ -29,7 +29,7 @@ Swish supports two ways to sign in:
 2. Click **Connect Wallet**
 3. Select **Sign in with X**
 4. Authorize Swish in the X login popup
-5. An embedded Solana wallet is automatically created for your account
+5. An embedded Solana wallet is automatically created for you — you can export its private key at any time
 
 ## Sign the session message
 
@@ -39,15 +39,15 @@ After connecting, you'll be asked to sign a one-time message to establish your s
   If you signed in with X, this step is required before you can send or receive. A prompt will appear automatically.
 </Note>
 
-## Fund your account
+## Add funds to your wallet
 
-Before you can send payments, you'll need USDC or SOL in your wallet. You can:
+Before you can send payments, you'll need USDC or SOL in your wallet. There's no separate Swish balance to top up — you're funding your own wallet, and Swish never takes hold of it. You can:
 
-- **Deposit USDC or SOL** directly to your wallet address (see [Deposit](/features/deposit))
-- **Transfer from another wallet** — send USDC or SOL on Solana to your Swish wallet address
+- **Send USDC or SOL** directly to your wallet address (see [Deposit](/features/deposit))
+- **Transfer from another wallet** — send USDC or SOL on Solana to that same address
 
 <Note>
-  If you signed in with X, Swish creates an embedded wallet for you — deposit to that address. If you connected an external wallet (Seeker, Phantom, Solflare, etc.), your Swish wallet address is the same one you connected with.
+  If you connected an external wallet (Seeker, Phantom, Solflare, etc.), your wallet address in Swish is the same one you connected with. If you signed in with X, Swish created an embedded wallet for you at sign-in — send funds to that address, and you can [export its private key](/features/export-wallet) whenever you want.
 </Note>
 
 <Tip>
@@ -57,5 +57,5 @@ Before you can send payments, you'll need USDC or SOL in your wallet. You can:
 ## Navigate the app
 
 - **Home screen** — Enter an amount, then tap **Send** or **Request**
-- **Profile** — View your wallet, balances, transaction history, and manage your account
+- **Profile** — View your wallet, balances, transaction history, and settings
 - **Activity** — See all your past transactions and their status in the Activity tab on your profile

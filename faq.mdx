@@ -30,16 +30,20 @@ description: "Frequently asked questions about Swish."
 ## Account & Wallet
 
 <AccordionGroup>
-  <Accordion title="How do I create an account?">
+  <Accordion title="How do I get started?">
     Go to [swish.cash](https://swish.cash) and click **Connect Wallet**. You can sign in with a Solana wallet (Phantom, Solflare, Seeker wallet, etc.) or with your X (Twitter) account.
   </Accordion>
 
-  <Accordion title="What happens when I sign in with X?">
-    Swish automatically creates an embedded Solana wallet for you. You don't need to install any wallet app. You can [export your wallet](/features/export-wallet) at any time.
+  <Accordion title="Does Swish hold my funds?">
+    No. Swish is non-custodial — your funds stay in your own wallet and every transaction is signed by you. If you connected an external wallet, Swish uses the wallet you connected with. If you signed in with X, Swish creates an embedded wallet for you at sign-in whose private key you can [export](/features/export-wallet) at any time. There is no Swish-held balance; the balance you see in the app is your wallet's own on-chain balance.
   </Accordion>
 
-  <Accordion title="Can I use the same account on web and mobile?">
-    Yes. If you sign in with the same X account or wallet, you'll access the same Swish account and balance on both platforms.
+  <Accordion title="What happens when I sign in with X?">
+    Swish automatically creates an embedded Solana wallet for you. You don't need to install any wallet app. You can [export its private key](/features/export-wallet) at any time and use it anywhere else.
+  </Accordion>
+
+  <Accordion title="Can I use Swish on web and mobile?">
+    Yes. Sign in with the same X account or wallet and you're using the same wallet on both — same address, same balance.
   </Accordion>
 
   <Accordion title="Why do I need to sign a message after connecting?">
@@ -54,8 +58,8 @@ description: "Frequently asked questions about Swish."
 ## Sending & Receiving
 
 <AccordionGroup>
-  <Accordion title="Is sending really private?">
-    Yes. When you use Send, Request, or Send via Claim, Swish routes the transaction through one of three privacy protocols (Privacy Cash, MagicBlock, or Umbra), which break the on-chain link between sender and receiver. See [Privacy](/privacy).
+  <Accordion title="How private is sending?">
+    When you use Send, Request, or Send via Claim, Swish routes the transaction through one of three privacy protocols (Privacy Cash, MagicBlock, or Umbra). How much protection you get depends on which one routes the transaction — they make different trade-offs. See [Privacy](/privacy) and [Privacy Protocols](/privacy-protocols).
   </Accordion>
 
   <Accordion title="Can I send to someone who doesn't have Swish?">
