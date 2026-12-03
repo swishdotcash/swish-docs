@@ -3,7 +3,7 @@ title: "Privacy"
 description: "What Swish keeps private, what it doesn't, and how strong the protection is."
 ---
 
-On Solana, every transfer is public: anyone can see who paid whom and how much. Swish routes your payments through privacy protocols so **the link between you and the person you paid isn't written on chain**.
+On Solana, every transfer is public: anyone can see who paid whom and how much. Swish routes each payment through a privacy protocol, and **it's the protocol that keeps the link between you and the person you paid off the chain**.
 
 ## What an observer can see
 
@@ -12,7 +12,7 @@ On a typical Swish payment, someone watching the chain sees:
 - money going **from your wallet into a privacy protocol**
 - money arriving **at the recipient's wallet from that protocol**
 
-What they can't see is that those two are the same payment. That's the protection.
+What they can't see is that those two are the same payment. That's what the protocol protects.
 
 Amounts are usually visible on both sides. How hard it is to match the two depends on how many other people use the same protocol, with similar amounts, around the same time. It's strong in a busy pool and weaker in a quiet one. No protocol offers an absolute guarantee.
 
@@ -43,7 +43,7 @@ Privacy Cash, Nimbus and Cloak check addresses against sanctions and risk lists 
 
 ## The sign-in message
 
-When you first pay or open a private balance, Swish asks you to sign a message for that protocol. It lets Swish open your private balance there, so it can show it and pay from it. It's not a transaction and costs nothing. Only sign it on swish.cash.
+When you first pay through a privacy protocol or open a private balance, you're asked to sign a message for that protocol. Your private balance on each protocol is unlocked by a signature on a fixed message. It's not a transaction and costs nothing. It's kept only in your browser for this session, so you'll be asked again next time. Treat it like a password: anyone with it can use that private balance, so only sign it on swish.cash. It can't move the money in your wallet.
 
 ## X handles
 
