@@ -1,49 +1,67 @@
 ---
-title: "Privacy Protocols"
-description: "How Swish routes your private transactions across Privacy Cash, MagicBlock, and Umbra."
+title: "Protocols and routing"
+description: "The four privacy protocols Swish routes across, and how it picks one for each payment."
 ---
 
-Swish doesn't operate its own privacy protocol. Instead, it aggregates across the leading privacy primitives on Solana and picks the best route for each transaction.
+Swish doesn't run its own privacy protocol. It routes each payment through one of four privacy protocols on Solana, picks the best one for you, and moves to another if one can't take the payment.
 
 ## The protocols
 
-### Privacy Cash
-
-A ZK UTXO mixer. Funds are deposited into a pool, and recipients withdraw with a zero-knowledge proof.
-
-- **Fee:** ~$0.71 + 0.35% of the amount
-- **Best for:** Universal fallback. Works for any recipient address.
-
 ### MagicBlock
 
-A TEE-based privacy protocol (Intel TDX) that processes transactions confidentially in a secure enclave. Recipients land in their mainnet token account directly, no unlock step needed.
+Payments pass through MagicBlock's private validator, which runs inside a secure enclave (Intel TDX). The recipient's address is encrypted so only the enclave can read it, which hides who you paid. The money lands straight in the recipient's wallet.
 
-- **Fee:** 0.1% of the amount
-- **Best for:** Most sends, when the recipient hasn't enabled Umbra. Cheapest option.
+- **Tokens:** USDC
+- **Fee:** 0.1% (+ Swish 0.01%)
+- **Strength:** fastest; usually settles in about 10–15 seconds
 
-### Umbra
+### Privacy Cash
 
-A ZK shielded pool secured by Arcium MPC. Funds enter the shielded pool and are claimed by registered recipients. Both sender and recipient must be registered on Umbra.
+A zero-knowledge pool. Your payment goes into the pool and comes out to the recipient with a zero-knowledge proof, so the two sides can't be linked on chain.
 
-- **Fee:** ~0.35% on send + ~0.35% on unshield (paid when the recipient unlocks)
-- **Best for:** Sends between two Umbra-registered users.
+- **Tokens:** USDC, SOL
+- **Fee:** 0.35% + 0.006 SOL (+ Swish 0.01%)
+- **Strength:** the most used pool on Swish
 
-You can enable Umbra in your profile under the **Umbra** section — it's a one-time, ~$0.60 setup.
+### Cloak
 
-## How Auto routing works
+A zero-knowledge shielded pool, working the same way: deposit into the pool, then a proof pays the recipient.
 
-When the picker is set to **Auto** (the default), Swish picks the route in this order:
+- **Tokens:** USDC, SOL
+- **Fee:** 0.3% + 0.45 USDC (on USDC) or 0.005 SOL (on SOL)
+- **Strength:** another pool to route through, and a fallback when others can't pay
 
-1. **Umbra** — if sender and recipient are both registered
-2. **MagicBlock** — if MagicBlock is available
-3. **Privacy Cash** — final fallback
+### Nimbus
 
-If a route fails at dispatch (e.g., MagicBlock has an outage), Swish automatically retries via the next protocol.
+Umbra's zero-knowledge pool. It can pay any wallet, or, when the recipient also holds a Nimbus private balance, send to that balance directly so nothing lands in their wallet on chain.
 
-## Picking manually
+- **Tokens:** USDC, SOL
+- **Fee:** 0.1% to a wallet, 0.05% for a private send, plus a relayer fee on payments to a wallet (+ Swish 0.01%)
+- **Strength:** the lowest network cost; private sends between Nimbus balances
+- **First use:** a one-time setup, and the first payment can take a minute or two longer
 
-The picker on every send / request / Send via Claim flow lets you override Auto and pick a specific protocol. Disabled options are dimmed — typically because the recipient isn't compatible (e.g., not registered on Umbra).
+See [Fees](/fees) for the full breakdown.
 
-## Send via Claim
+## How Swish picks a protocol
 
-Send via Claim only routes through MagicBlock or Privacy Cash today. Umbra requires recipient registration, which doesn't fit the open-claim model.
+In your profile, **Route payments by** sets how Swish ranks the protocols for every payment:
+
+| Mode | How it ranks |
+|------|--------------|
+| **Fastest** (default) | USDC: MagicBlock, then Privacy Cash, Cloak, Nimbus. SOL: Privacy Cash, then Cloak, Nimbus. |
+| **Cheapest** | Prices every protocol for this payment (protocol fee, Swish fee and network cost) and puts the lowest total first. |
+| **Most private** | USDC: Privacy Cash, then Nimbus, Cloak, MagicBlock. SOL: Privacy Cash, then Cloak, Nimbus. Privacy Cash is skipped when its fee would be more than 2% of the payment. A recipient with a Nimbus private balance puts Nimbus first, as a private send. |
+
+**Auto** uses the first protocol on that list that can take the payment.
+
+## Picking one yourself
+
+Open the protocol picker on any Send, Send via Claim or request payment to see every protocol in your mode's order, each with its total cost. Pick any of them to override Auto.
+
+A protocol that can't take this payment is listed last and greyed out, with the reason: it's down, the amount is below its minimum, it doesn't carry that token, or it refused this address before.
+
+## When a protocol can't pay
+
+If Nimbus can't take a payment before any money moves, Swish tells you and offers the next protocol on the list, with its fee. Nothing switches without you tapping it.
+
+Some protocols screen addresses and can refuse a payment. If Privacy Cash or Nimbus refuses the recipient, Swish tells you, offers another way to pay, and stops routing that address through them.

@@ -1,56 +1,50 @@
 ---
 title: "Privacy"
-description: "How Swish protects your financial privacy on Solana."
+description: "What Swish keeps private, what it doesn't, and how strong the protection is."
 ---
 
-Swish is built for private payments. Here's what that means and how it works.
+On Solana, every transfer is public: anyone can see who paid whom and how much. Swish routes each payment through a privacy protocol, and **it's the protocol that keeps the link between you and the person you paid off the chain**.
 
-## What's private
+## What an observer can see
 
-When you use Swish to **Send**, **Request**, or **Send via Claim**:
+On a typical Swish payment, someone watching the chain sees:
 
-- **Your wallet address** isn't published alongside the recipient's on-chain
-- **The link between sender and receiver** isn't visible in the transaction itself
-- **The amount** can also be hidden, depending on the protocol used
+- money going **from your wallet into a privacy protocol**
+- money arriving **at the recipient's wallet from that protocol**
 
-How much protection you get depends on which protocol routes the transaction. The three Swish uses make different trade-offs, and none of them offers an absolute guarantee — see [Privacy Protocols](/privacy-protocols) for what each one does.
+What they can't see is that those two are the same payment. That's what the protocol protects.
 
-## How it works
+Amounts are usually visible on both sides. How hard it is to match the two depends on how many other people use the same protocol, with similar amounts, around the same time. It's strong in a busy pool and weaker in a quiet one. No protocol offers an absolute guarantee.
 
-Swish doesn't operate its own privacy protocol. It aggregates across three privacy primitives on Solana — **Privacy Cash**, **MagicBlock**, and **Umbra** — and picks the best route automatically. Each protocol works differently:
+## By protocol
 
-- **Privacy Cash** — ZK UTXO mixer
-- **MagicBlock** — confidential transactions inside an Intel TDX TEE
-- **Umbra** — ZK shielded pool secured by Arcium MPC
+- **MagicBlock** — the recipient's address is encrypted for MagicBlock's secure enclave, which hides who you paid. MagicBlock processes the payment inside that enclave.
+- **Privacy Cash, Cloak, Nimbus** — zero-knowledge pools. A proof pays the recipient without revealing which deposit it came from.
+- **Nimbus private send** — when the recipient holds a Nimbus private balance, the money moves between the two private balances and nothing lands in their wallet on chain.
 
-For full details on each protocol and how routing works, see [Privacy Protocols](/privacy-protocols).
+See [Protocols and routing](/privacy-protocols) for how each one works and how Swish picks one.
 
 ## What's not private
 
-Not everything in Swish is private. Be aware of these exceptions:
-
-| Action | Privacy level |
-|--------|--------------|
-| **Send** | Private — sender address hidden |
-| **Request** | Private — requester address hidden |
-| **Send via Claim** | Private — sender address hidden |
-| **Withdraw** | **Not private** — standard on-chain USDC transfer |
-| **Deposit** | **Not private** — standard on-chain transfer to your address |
+| Action | Private? |
+|--------|----------|
+| **Send**, **Request**, **Send via Claim** | Yes: the link between payer and recipient is hidden |
+| **Shield** (into your private balance) | The deposit from your wallet is public; what you later pay from it isn't linked to it |
+| **Deposit** (funding your wallet) | No: a normal transfer to your address |
+| **Withdraw** | No: a normal USDC transfer |
 
 <Note>
-  Withdrawals and deposits are standard Solana transactions. Both addresses are visible on-chain. Use Withdraw only for moving funds to your own wallets.
+  Use Withdraw only to move money between your own wallets.
 </Note>
 
-## X (Twitter) handles
+## Screening
 
-If you sign in with X, your handle is used within Swish to let others send you money by username. Senders don't need your wallet address.
+Privacy Cash, Nimbus and Cloak check addresses against sanctions and risk lists and can refuse a payment. If that happens, Swish tells you and offers another way to pay.
 
-## Session signature
+## The sign-in message
 
-When you sign in, Swish asks you to sign a message. This signature is used locally to derive encryption keys for your private transactions. It is never sent to the blockchain and costs nothing.
+When you first pay through a privacy protocol or open a private balance, you're asked to sign a message for that protocol. Your private balance on each protocol is unlocked by a signature on a fixed message. It's not a transaction and costs nothing. It's kept only in your browser for this session, so you'll be asked again next time. Treat it like a password: anyone with it can use that private balance, so only sign it on swish.cash. It can't move the money in your wallet.
 
-## Best practices
+## X handles
 
-- Use **Send**, **Request**, or **Send via Claim** for private payments — avoid Withdraw when privacy matters
-- Enable **Umbra** in your profile if you want to receive funds with Umbra's stronger privacy guarantees
-- Your embedded wallet (if you signed in with X) can be [exported](/features/export-wallet) — keep your private key safe
+If you sign in with X, people can pay you by your handle instead of your wallet address. They never need to see your address.

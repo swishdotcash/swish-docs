@@ -1,36 +1,48 @@
 ---
 title: "Fees"
-description: "Swish itself charges nothing. Each privacy protocol has its own fee."
+description: "What a payment costs on each protocol, and what Swish takes."
 ---
 
-**Swish itself charges nothing.** What you pay is the fee charged by whichever privacy protocol routes your transaction. Withdrawals are gas-sponsored by Swish — completely free.
+Every payment has up to three parts:
 
-## Per-protocol fees
+- **The protocol's fee** — charged by the privacy protocol that carries the payment.
+- **Swish's fee** — **0.01%** of the payment on MagicBlock, Privacy Cash and Nimbus. Nothing extra on Cloak.
+- **Network cost** — a little SOL from your wallet for Solana transaction fees and account rent.
 
-| Protocol | Fee |
-|----------|-----|
-| **Privacy Cash** | ~$0.71 + 0.35% of the amount |
-| **MagicBlock** | 0.1% of the amount |
-| **Umbra** | ~0.35% on send + ~0.35% on unshield (paid when the recipient unlocks) |
+The app shows one **Fees** line with the protocol's fee and Swish's fee together, and the exact amount the recipient gets, before you confirm. The protocol picker also shows each protocol's total, so you can compare.
 
-The base Privacy Cash fee is **0.006 SOL** converted to USDC at the live SOL/USD price (via the [Pyth Network](https://pyth.network)).
+## Per protocol
+
+| Protocol | Protocol fee | Swish fee | Network cost (approx.) |
+|----------|--------------|-----------|------------------------|
+| **MagicBlock** (USDC only) | 0.1% | 0.01% | ~0.005 SOL |
+| **Privacy Cash** | 0.35% + 0.006 SOL | 0.01% | ~0.0026 SOL |
+| **Cloak** | 0.3% + 0.45 USDC (on USDC) or 0.005 SOL (on SOL) | none | ~0.002 SOL |
+| **Nimbus** | 0.1% to a wallet, 0.05% for a private send | 0.01% | under 0.0001 SOL |
 
 <Note>
-  Umbra charges in two legs — ~0.35% when you send and ~0.35% when the recipient unshields. A **Send & Claim** routed through Umbra bundles both legs (~0.7%) at claim time.
+  Protocols change their fees. The figures above are a guide; the app always reads the live fees and shows you the real number before you sign.
 </Note>
 
-## Auto route
+A few details:
 
-When you use the default **Auto** picker, Swish picks the cheapest viable protocol. Typically:
+- **Privacy Cash's** fixed part is 0.006 SOL. On a USDC payment the app converts it to USDC at the live SOL price.
+- **Nimbus** adds a relayer fee on payments to a wallet. On USDC it's higher the first time a wallet receives USDC, because the relayer creates its USDC account; on SOL there's no account to create. A private send to a Nimbus private balance has no relayer fee. The app shows the exact amount before you confirm.
+- **Nimbus** also needs a one-time setup the first time you use it, and your first deposit of each token costs a little more SOL (about 0.0015–0.0025 SOL).
+- **Cloak** shares part of its own fee with Swish as a partner. It doesn't add anything to what you pay.
 
-- **MagicBlock** — for sends to recipients who aren't on Umbra (0.1%)
-- **Umbra** — when both sender and recipient are Umbra-registered (~0.35% per leg)
-- **Privacy Cash** — final fallback if neither is available
+## Who pays
 
-## Where fees are shown
+The sender pays, on Send and Send via Claim. On a **Request**, the payer pays: the requester receives the amount they asked for.
 
-Every transaction modal shows a complete fee breakdown before you confirm — including the exact amount the recipient receives after fees and which protocol the transaction is routed through. You always know what you're paying before you approve.
+## Swaps
+
+Swapping between USDC and SOL from your private balance costs Privacy Cash's fee plus a **0.1%** Swish fee, on top of the market rate. Both fees are shown before you confirm.
+
+## Shielding and unshielding
+
+Moving money into your own private balance (**Shield**) has no Swish fee. Taking it back out (**Unshield**) costs only the protocol's withdrawal fee. See [Private balances](/features/private-balances).
 
 ## Withdrawals
 
-Withdrawals are **free**. Swish sponsors the gas fee for all withdrawals. Note that withdrawals are not private — they're standard USDC transfers on Solana.
+Withdrawals are gas-sponsored by Swish. They're standard USDC transfers on Solana and aren't private.
