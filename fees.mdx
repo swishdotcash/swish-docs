@@ -17,7 +17,7 @@ The app shows one **Fees** line with the protocol's fee and Swish's fee together
 |----------|--------------|-----------|------------------------|
 | **MagicBlock** (USDC only) | 0.1% | 0.01% | ~0.005 SOL |
 | **Privacy Cash** | 0.35% + 0.006 SOL | 0.01% | ~0.0026 SOL |
-| **Cloak** | 0.3% + $0.45 (USDC) or 0.005 SOL (SOL) | none | ~0.002 SOL |
+| **Cloak** | 0.3% + 0.45 USDC (on USDC) or 0.005 SOL (on SOL) | none | ~0.002 SOL |
 | **Nimbus** | 0.1% to a wallet, 0.05% for a private send, plus a small relayer fee | 0.01% | under 0.0001 SOL |
 
 <Note>
@@ -26,8 +26,8 @@ The app shows one **Fees** line with the protocol's fee and Swish's fee together
 
 A few details:
 
-- **Privacy Cash's** fixed part is 0.006 SOL, shown in dollars on USDC payments at the live SOL price.
-- **Nimbus's** relayer fee is a fraction of a cent, or about $0.14 when the recipient's wallet has never held USDC (the relayer creates the account). A private send to a Nimbus private balance has no relayer fee.
+- **Privacy Cash's** fixed part is 0.006 SOL. On a USDC payment the app converts it to USDC at the live SOL price.
+- **Nimbus's** relayer fee is very small, or about 0.14 USDC when the recipient's wallet has never held USDC (the relayer creates the account). A private send to a Nimbus private balance has no relayer fee.
 - **Nimbus** also needs a one-time setup the first time you use it, and your first deposit of each token costs a little more SOL (about 0.0015–0.0025 SOL).
 - **Cloak** shares part of its own fee with Swish as a partner. It doesn't add anything to what you pay.
 
