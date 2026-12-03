@@ -12,7 +12,7 @@ Send USDC or SOL to anyone on Solana without revealing your wallet address. Swis
 3. Choose the recipient type:
    - **Wallet** — paste or scan a Solana wallet address
    - **X Profile** — enter an X (Twitter) handle (the recipient must have a Swish account)
-4. (Optional) Pick a specific privacy protocol — by default, Swish uses **Auto** and picks the best route
+4. (Optional) Pick a specific privacy protocol. By default Swish uses **Auto**, which follows your routing mode
 5. Review the fee breakdown and the amount the recipient will receive
 6. Tap **Proceed** and approve the transaction in your wallet
 
@@ -26,24 +26,28 @@ Enter the recipient's X handle (without the @ symbol). Swish will look up their 
 
 ## Privacy protocol picker
 
-Below the recipient input, you'll see a picker with options:
+**Auto** picks the protocol from your routing mode (**Fastest** by default; change it in your profile under **Route payments by**). Open the picker to see every protocol in that order with its total cost, and pick one yourself:
 
-- **Auto** (default) — Swish picks the best route automatically
-- **Umbra** — strongest privacy; requires both sender and recipient to be Umbra-registered
-- **MagicBlock** — TEE-based privacy; 0.1% fee
-- **Privacy Cash** — ZK UTXO mixer; works for any recipient
+- **MagicBlock** (USDC only)
+- **Privacy Cash**
+- **Cloak**
+- **Nimbus**
 
-Disabled options are dimmed (e.g., Umbra dims if the recipient isn't registered on it).
+Protocols that can't take this payment are greyed out at the bottom, with the reason.
 
 <Note>
-  **SOL sends** route through **Privacy Cash** or **Umbra** — MagicBlock is USDC-only, so it's hidden when you send SOL. SOL defaults to Privacy Cash; pick **Umbra** manually when both you and the recipient are Umbra-registered.
+  **SOL** goes through Privacy Cash, Cloak or Nimbus. MagicBlock carries USDC only.
 </Note>
 
-See [Privacy Protocols](/privacy-protocols) for the full breakdown.
+See [Protocols and routing](/privacy-protocols) for how each one works.
+
+## Send to a Nimbus private balance
+
+When you pay through Nimbus and the recipient holds a Nimbus private balance, you can turn on **Send to Nimbus private balance**. The money goes straight to their private balance, with a lower Nimbus fee and nothing landing in their wallet on chain.
 
 ## Fee breakdown
 
-Fees vary by protocol — Swish itself charges nothing. The send modal shows the exact fee for the chosen route before you confirm. The **"They Receive"** line shows the exact amount the recipient will get after fees.
+The **Fees** line shows the protocol's fee and Swish's 0.01% together for the chosen protocol, before you confirm. The **"They Receive"** line shows the exact amount the recipient will get after fees.
 
 See [Fees](/fees) for the full table.
 

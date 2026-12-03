@@ -10,7 +10,7 @@ Send via Claim lets you send USDC or SOL by generating a link and a passphrase. 
 1. Tap **Send** on the home screen
 2. Enter the amount (tap the token badge to choose **USDC** or **SOL**), then tap **Continue**
 3. Instead of entering a recipient, tap **Generate a claim link**
-4. (Optional) Pick a privacy protocol — Send via Claim supports **Auto**, **MagicBlock**, or **Privacy Cash**
+4. (Optional) Pick a privacy protocol. Send via Claim works on all four: MagicBlock (USDC only), Privacy Cash, Cloak and Nimbus
 5. Optionally add a message (up to 50 characters)
 6. Review the fee breakdown
 7. Tap **Proceed** and approve the transaction
@@ -21,11 +21,7 @@ Send via Claim lets you send USDC or SOL by generating a link and a passphrase. 
 </Warning>
 
 <Note>
-  Send via Claim doesn't currently support Umbra — only MagicBlock and Privacy Cash. Umbra requires recipient registration, which doesn't fit the open-claim model.
-</Note>
-
-<Note>
-  A **SOL** claim link routes through **Privacy Cash** only — MagicBlock is USDC-only and Umbra is excluded from Send via Claim.
+  A **SOL** claim link goes through Privacy Cash, Cloak or Nimbus. MagicBlock carries USDC only.
 </Note>
 
 ## Sharing the link
@@ -56,7 +52,7 @@ Once claimed by someone else, reclaim is no longer available.
 
 ## Fee breakdown
 
-Fees vary by protocol — Swish itself charges nothing. The send modal shows the exact fee for the chosen route before you confirm.
+The **Fees** line shows the protocol's fee and Swish's 0.01% together for the chosen protocol, before you confirm.
 
 See [Fees](/fees) for the full table.
 

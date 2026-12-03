@@ -26,6 +26,7 @@
               "features/send",
               "features/request",
               "features/send-via-claim",
+              "features/private-balances",
               "features/deposit",
               "features/withdraw",
               "features/export-wallet"

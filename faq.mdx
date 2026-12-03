@@ -7,7 +7,7 @@ description: "Frequently asked questions about Swish."
 
 <AccordionGroup>
   <Accordion title="What is Swish?">
-    Swish is a privacy-focused payments app on Solana. It lets you send and receive USDC and SOL privately by routing transactions through the leading privacy protocols on Solana — Privacy Cash, MagicBlock, and Umbra.
+    Swish is a privacy-focused payments app on Solana. It lets you send and receive USDC and SOL privately by routing each payment through one of four privacy protocols: MagicBlock, Privacy Cash, Cloak and Nimbus.
   </Accordion>
 
   <Accordion title="What blockchain does Swish use?">
@@ -15,15 +15,15 @@ description: "Frequently asked questions about Swish."
   </Accordion>
 
   <Accordion title="What currency does Swish support?">
-    Swish uses **USDC** — a stablecoin pegged to the US dollar.
+    **USDC** (a stablecoin pegged to the US dollar) and **SOL**. MagicBlock carries USDC only; the other protocols carry both.
   </Accordion>
 
   <Accordion title="Is Swish free to use?">
-    Swish itself charges no fee. What you pay is the fee charged by whichever privacy protocol routes your transaction (see [Fees](/fees)). Withdrawals are gas-sponsored by Swish — completely free.
+    Swish takes **0.01%** of a payment on MagicBlock, Privacy Cash and Nimbus, and nothing extra on Cloak. On top of that is the protocol's own fee and a little SOL for the network. The app shows the full fee before you confirm; see [Fees](/fees). Withdrawals are gas-sponsored by Swish.
   </Accordion>
 
   <Accordion title="Which privacy protocol does Swish use?">
-    Swish doesn't have one — it aggregates across three: **Privacy Cash**, **MagicBlock**, and **Umbra**. By default, Swish picks the cheapest viable route for each transaction. You can override this from the picker on any send. See [Privacy Protocols](/privacy-protocols).
+    Swish doesn't have one. It routes across four: **MagicBlock**, **Privacy Cash**, **Cloak** and **Nimbus**. By default it picks the fastest one that can take the payment; you can switch to **Cheapest** or **Most private** in your profile, or pick a protocol on any payment. See [Protocols and routing](/privacy-protocols).
   </Accordion>
 </AccordionGroup>
 
@@ -35,7 +35,7 @@ description: "Frequently asked questions about Swish."
   </Accordion>
 
   <Accordion title="Does Swish hold my funds?">
-    No. Swish is non-custodial — your funds stay in your own wallet and every transaction is signed by you. If you connected an external wallet, Swish uses the wallet you connected with. If you signed in with X, Swish creates an embedded wallet for you at sign-in whose private key you can [export](/features/export-wallet) at any time. There is no Swish-held balance; the balance you see in the app is your wallet's own on-chain balance.
+    No. Swish is non-custodial — your funds stay in your own wallet and every transaction is signed by you. If you connected an external wallet, Swish uses the wallet you connected with. If you signed in with X, Swish creates an embedded wallet for you at sign-in whose private key you can [export](/features/export-wallet) at any time. Money you [shield](/features/private-balances) sits in your private balance on that protocol, not with Swish.
   </Accordion>
 
   <Accordion title="What happens when I sign in with X?">
@@ -46,8 +46,8 @@ description: "Frequently asked questions about Swish."
     Yes. Sign in with the same X account or wallet and you're using the same wallet on both — same address, same balance.
   </Accordion>
 
-  <Accordion title="Why do I need to sign a message after connecting?">
-    The session signature is used to derive encryption keys for your private transactions. It's not a transaction and costs nothing.
+  <Accordion title="Why do I need to sign a message?">
+    Each privacy protocol asks for a signed message the first time you use it. It lets Swish open your private balance on that protocol, so it can show it and pay from it. It's not a transaction and costs nothing.
   </Accordion>
 
   <Accordion title="Can I export my wallet?">
@@ -59,7 +59,7 @@ description: "Frequently asked questions about Swish."
 
 <AccordionGroup>
   <Accordion title="How private is sending?">
-    When you use Send, Request, or Send via Claim, Swish routes the transaction through one of three privacy protocols (Privacy Cash, MagicBlock, or Umbra). How much protection you get depends on which one routes the transaction — they make different trade-offs. See [Privacy](/privacy) and [Privacy Protocols](/privacy-protocols).
+    Send, Request and Send via Claim hide the link between you and the person you pay. Amounts are usually still visible, and how strong the protection is depends on the protocol and how busy it is. See [Privacy](/privacy) and [Protocols and routing](/privacy-protocols).
   </Accordion>
 
   <Accordion title="Can I send to someone who doesn't have Swish?">
@@ -78,8 +78,8 @@ description: "Frequently asked questions about Swish."
     Yes, as long as the funds haven't been claimed yet. Open the claim link and tap **Reclaim** to return the funds to your wallet.
   </Accordion>
 
-  <Accordion title="What's Umbra and should I enable it?">
-    Umbra is one of the three privacy protocols Swish routes through, but it requires both sender and recipient to be registered. Enabling Umbra in your profile (~$0.60 one-time setup) lets others send you funds via Umbra's ZK shielded pool — the strongest privacy option. It's optional. See [Privacy Protocols](/privacy-protocols).
+  <Accordion title="What's a private balance?">
+    Money you hold inside Privacy Cash, Cloak or Nimbus instead of your wallet. You can pay from it, and with a Nimbus private balance others can send to you privately. Move money in with **Shield** and out with **Unshield**. See [Private balances](/features/private-balances).
   </Accordion>
 
   <Accordion title="Are withdrawals private?">

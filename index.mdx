@@ -9,7 +9,7 @@ Send, Request, Claim. Privately.
 
 Swish is a privacy-focused payments app built on Solana. It lets you send and receive USDC and SOL privately — without exposing your wallet address on-chain.
 
-Behind the scenes, Swish aggregates across the leading privacy protocols on Solana — [Privacy Cash](https://privacycash.org), [MagicBlock](https://www.magicblock.xyz), and [Umbra](https://umbraprivacy.com) — and picks the best route for each transaction automatically. You don't need to pick a protocol or learn the mechanics. It just works.
+Behind the scenes, Swish routes each payment through one of four privacy protocols on Solana: [MagicBlock](https://www.magicblock.xyz), [Privacy Cash](https://privacycash.org), [Cloak](https://cloak.ag) and [Nimbus](https://umbraprivacy.com) by Umbra. It picks one for you, fastest, cheapest or most private, your choice, and offers another if one can't take the payment. You don't need to learn the mechanics.
 
 <CardGroup cols={2}>
   <Card title="Get started" icon="play" href="/getting-started">
@@ -31,7 +31,8 @@ Behind the scenes, Swish aggregates across the leading privacy protocols on Sola
 On Solana, every transaction is fully public. When you send someone money, both wallet addresses and the amount are visible to anyone. Swish changes that.
 
 - **Your wallet, not ours** — Swish is non-custodial. Your funds stay in your own wallet and you sign every transaction yourself.
-- **Multi-protocol routing** — Swish routes every send through the best privacy protocol for that transaction, automatically.
+- **Multi-protocol routing** — Swish routes every payment through the best privacy protocol for it, by the mode you choose.
+- **Private balances** — hold money inside a privacy protocol and pay from it.
 - **No address sharing needed** — Send money via X handles or claimable links instead of asking for wallet addresses.
 - **Built on Solana** — Fast, low-cost transactions.
 - **USDC and SOL** — Send stable, dollar-pegged USDC or native SOL, privately.
@@ -43,4 +44,4 @@ On Solana, every transaction is fully public. When you send someone money, both 
 3. **Enter the amount and details** — recipient, X handle, or generate a claim link
 4. **Done** — Swish picks the right privacy protocol and routes the transaction
 
-Want to know how the routing works? See [Privacy Protocols](/privacy-protocols).
+Want to know how the routing works? See [Protocols and routing](/privacy-protocols).
